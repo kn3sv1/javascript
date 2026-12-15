@@ -55,6 +55,7 @@ export function layout({ title = "My App", content = "", user = null }) {
         <a href="/coffee">Coffee</a>
         <a href="/greek-food">Greek Food</a>
         <a href="/media">Media(images/photos)</a>
+        <a href="/api-docs">API Docs</a>
       </nav>
       <div class="user-menu">
         <span>${userMenu}</span>

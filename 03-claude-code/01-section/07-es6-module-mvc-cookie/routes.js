@@ -11,6 +11,16 @@ import {
 import { getGreekFood, getFoodDetail, getMainDishesApi } from "./controllers/greekFood.js";
 import { getLogin, postLogin, getLogout } from "./controllers/auth.js";
 import { getMediaForm, postMediaForm, getFilesFromUploads } from "./controllers/media.js";
+import { calculate } from "./controllers/calculator.js";
+import {
+  getGreetings,
+  getGreeting,
+  createGreeting,
+  replaceGreeting,
+  updateGreeting,
+  deleteGreeting,
+} from "./controllers/hello.js";
+import { getSwaggerUi, getSwaggerJson, getSwaggerAsset } from "./controllers/swagger.js";
 
 export const routes = [
   {
@@ -102,5 +112,55 @@ export const routes = [
     method: "GET",
     path: "/api/media-list",
     handler: getFilesFromUploads,
+  },
+  {
+    method: "GET",
+    path: "/api/calculator/:operation",
+    handler: calculate,
+  },
+  {
+    method: "GET",
+    path: "/api/hello",
+    handler: getGreetings,
+  },
+  {
+    method: "POST",
+    path: "/api/hello",
+    handler: createGreeting,
+  },
+  {
+    method: "GET",
+    path: "/api/hello/:id",
+    handler: getGreeting,
+  },
+  {
+    method: "PUT",
+    path: "/api/hello/:id",
+    handler: replaceGreeting,
+  },
+  {
+    method: "PATCH",
+    path: "/api/hello/:id",
+    handler: updateGreeting,
+  },
+  {
+    method: "DELETE",
+    path: "/api/hello/:id",
+    handler: deleteGreeting,
+  },
+  {
+    method: "GET",
+    path: "/api-docs",
+    handler: getSwaggerUi,
+  },
+  {
+    method: "GET",
+    path: "/api-docs/swagger.json",
+    handler: getSwaggerJson,
+  },
+  {
+    method: "GET",
+    path: "/api-docs/assets/:file",
+    handler: getSwaggerAsset,
   },
 ];

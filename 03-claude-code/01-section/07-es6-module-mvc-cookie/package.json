@@ -13,10 +13,13 @@
   "type": "module",
   "description": "",
   "devDependencies": {
+    "@apidevtools/swagger-parser": "^12.1.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.1"
   },
   "dependencies": {
-    "busboy": "^1.6.0"
+    "busboy": "^1.6.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-dist": "^5.36.0"
   }
 }
