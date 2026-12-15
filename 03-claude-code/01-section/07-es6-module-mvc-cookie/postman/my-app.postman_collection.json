@@ -1,0 +1,1558 @@
+{
+  "info": {
+    "name": "My App API",
+    "description": "Test cases for /api/calculator and /api/hello.\n\nStart the server first: `npm run dev`.\n\nRun the Hello folder from top to bottom: the first request creates a greeting and saves its id in the `greetingId` variable, the next requests use it.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "greetingId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Calculator",
+      "item": [
+        {
+          "name": "Success",
+          "item": [
+            {
+              "name": "Add",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Result is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({",
+                      "    operation: \"add\", a: 10, b: 5, result: 15,",
+                      "  });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/add?a=10&b=5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "add"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "10"
+                    },
+                    {
+                      "key": "b",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Subtract",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Result is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({",
+                      "    operation: \"subtract\", a: 10, b: 5, result: 5,",
+                      "  });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/subtract?a=10&b=5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "subtract"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "10"
+                    },
+                    {
+                      "key": "b",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Multiply",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Result is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({",
+                      "    operation: \"multiply\", a: 10, b: 5, result: 50,",
+                      "  });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/multiply?a=10&b=5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "multiply"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "10"
+                    },
+                    {
+                      "key": "b",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Divide",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Result is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({",
+                      "    operation: \"divide\", a: 10, b: 5, result: 2,",
+                      "  });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/divide?a=10&b=5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "divide"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "10"
+                    },
+                    {
+                      "key": "b",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Multiply negative and decimal",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Result is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({",
+                      "    operation: \"multiply\", a: -2.5, b: 2, result: -5,",
+                      "  });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/multiply?a=-2.5&b=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "multiply"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "-2.5"
+                    },
+                    {
+                      "key": "b",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Zero is a valid number",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Result is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({",
+                      "    operation: \"add\", a: 0, b: 0, result: 0,",
+                      "  });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/add?a=0&b=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "add"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "0"
+                    },
+                    {
+                      "key": "b",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Errors",
+          "item": [
+            {
+              "name": "Divide by zero",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Cannot divide by zero\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/divide?a=10&b=0",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "divide"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "10"
+                    },
+                    {
+                      "key": "b",
+                      "value": "0"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Missing b",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"a and b must be numbers\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/add?a=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "add"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Empty b",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"a and b must be numbers\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/add?a=10&b=",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "add"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "10"
+                    },
+                    {
+                      "key": "b",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Text instead of a number",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"a and b must be numbers\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/add?a=abc&b=5",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "add"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "abc"
+                    },
+                    {
+                      "key": "b",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Result is too large",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Result is too large\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/multiply?a=1e308&b=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "multiply"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "1e308"
+                    },
+                    {
+                      "key": "b",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Unknown operation",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Unknown operation\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/calculator/power?a=2&b=3",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "calculator",
+                    "power"
+                  ],
+                  "query": [
+                    {
+                      "key": "a",
+                      "value": "2"
+                    },
+                    {
+                      "key": "b",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hello",
+      "item": [
+        {
+          "name": "Create greeting (saves greetingId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// Save the id: the next requests use {{greetingId}} in the URL",
+                  "pm.collectionVariables.set(\"greetingId\", pm.response.json().id);",
+                  "",
+                  "pm.test(\"Greeting is correct\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(String(body.id)).to.eql(String(pm.collectionVariables.get(\"greetingId\")));",
+                  "  pm.expect(body.name).to.eql(\"Angie\");",
+                  "  pm.expect(body.language).to.eql(\"en\");",
+                  "  pm.expect(body.message).to.eql(\"Hello, Angie!\");",
+                  "});",
+                  "",
+                  "pm.test(\"Location header points to the new greeting\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/api/hello/\" + pm.response.json().id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Angie\",\n  \"language\": \"en\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hello",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hello"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get one greeting",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Greeting is correct\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(String(body.id)).to.eql(String(pm.collectionVariables.get(\"greetingId\")));",
+                  "  pm.expect(body.name).to.eql(\"Angie\");",
+                  "  pm.expect(body.language).to.eql(\"en\");",
+                  "  pm.expect(body.message).to.eql(\"Hello, Angie!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hello/{{greetingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hello",
+                "{{greetingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all greetings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"List contains the created greeting\", () => {",
+                  "  const ids = pm.response.json().map((item) => String(item.id));",
+                  "  pm.expect(ids).to.include(String(pm.collectionVariables.get(\"greetingId\")));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hello",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hello"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get greetings by language",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Every greeting is in English\", () => {",
+                  "  const list = pm.response.json();",
+                  "  pm.expect(list).to.be.an(\"array\").that.is.not.empty;",
+                  "  list.forEach((item) => pm.expect(item.language).to.eql(\"en\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hello?language=en",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hello"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "en"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Replace greeting (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Greeting is correct\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(String(body.id)).to.eql(String(pm.collectionVariables.get(\"greetingId\")));",
+                  "  pm.expect(body.name).to.eql(\"Roma\");",
+                  "  pm.expect(body.language).to.eql(\"es\");",
+                  "  pm.expect(body.message).to.eql(\"Hola, Roma!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Roma\",\n  \"language\": \"es\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hello/{{greetingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hello",
+                "{{greetingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change only language (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is JSON\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Greeting is correct\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(String(body.id)).to.eql(String(pm.collectionVariables.get(\"greetingId\")));",
+                  "  pm.expect(body.name).to.eql(\"Roma\");",
+                  "  pm.expect(body.language).to.eql(\"uk\");",
+                  "  pm.expect(body.message).to.eql(\"Привіт, Roma!\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"uk\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/hello/{{greetingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hello",
+                "{{greetingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Errors",
+          "item": [
+            {
+              "name": "POST broken JSON",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Body must be a JSON object\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"name\": \"Angie\", ",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST array instead of object",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Body must be a JSON object\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST empty name",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"name must be a non-empty string\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"\",\n  \"language\": \"en\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST unknown language",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"language must be one of: en, es, uk\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Angie\",\n  \"language\": \"fr\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT without language",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"language must be one of: en, es, uk\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Roma\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/{{greetingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "{{greetingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PATCH without fields",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Send name, language or both\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/{{greetingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "{{greetingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET unknown id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Greeting not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/999999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT unknown id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Greeting not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Roma\",\n  \"language\": \"es\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/999999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PATCH unknown id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Greeting not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"language\": \"uk\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/999999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE unknown id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Greeting not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/999999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "999999"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Delete",
+          "item": [
+            {
+              "name": "Delete greeting",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Deleted greeting is returned\", () => {",
+                      "  const body = pm.response.json();",
+                      "  pm.expect(body.status).to.eql(\"deleted\");",
+                      "  pm.expect(String(body.greeting.id)).to.eql(String(pm.collectionVariables.get(\"greetingId\")));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/{{greetingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "{{greetingId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Deleted greeting is gone",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Response is JSON\", () => {",
+                      "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Greeting not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/hello/{{greetingId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "hello",
+                    "{{greetingId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
