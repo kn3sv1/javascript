@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "My App API",
-    "description": "Test cases for /api/calculator and /api/hello.\n\nStart the server first: `npm run dev`.\n\nRun the Hello folder from top to bottom: the first request creates a greeting and saves its id in the `greetingId` variable, the next requests use it.",
+    "description": "Test cases for /api/calculator, /api/hello and /api/notes.\n\nStart the server first: `npm run dev`.\n\nRun the Hello folder from top to bottom: the first request creates a greeting and saves its id in the `greetingId` variable, the next requests use it.\n\nThe Notes folder works the same way with `noteId`, but it needs a login: first fill in the `password` and `otherPassword` variables (the accounts are in data/accounts.js).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -12,6 +12,26 @@
     {
       "key": "greetingId",
       "value": "1"
+    },
+    {
+      "key": "noteId",
+      "value": "1"
+    },
+    {
+      "key": "username",
+      "value": "roma"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "otherUsername",
+      "value": "angie"
+    },
+    {
+      "key": "otherPassword",
+      "value": ""
     }
   ],
   "item": [
@@ -1546,6 +1566,652 @@
                     "hello",
                     "{{greetingId}}"
                   ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notes",
+      "description": "Run from top to bottom. Every request logs in with `username` and `password` (Authorization tab of this folder), except the requests that have their own Authorization settings.\n\nIf \"Without login\" returns 200 instead of 401, Postman has a saved login cookie: delete it in Cookies, under the Send button.",
+      "auth": {
+        "type": "basic",
+        "basic": [
+          { "key": "username", "value": "{{username}}", "type": "string" },
+          { "key": "password", "value": "{{password}}", "type": "string" }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// This test runs after every request in the Notes folder",
+              "pm.test(\"Response is JSON\", () => {",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Create note (saves noteId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// Save the id: the next requests use {{noteId}} in the URL",
+                  "pm.collectionVariables.set(\"noteId\", pm.response.json().id);",
+                  "",
+                  "pm.test(\"Note is correct\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.id).to.be.a(\"number\");",
+                  "  pm.expect(body.owner).to.eql(\"Roma\");",
+                  "  pm.expect(body.text).to.eql(\"Buy coffee\");",
+                  "});",
+                  "",
+                  "pm.test(\"Location header points to the new note\", () => {",
+                  "  pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/api/notes/\" + pm.response.json().id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Buy coffee\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get one note",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Note is correct\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(String(body.id)).to.eql(String(pm.collectionVariables.get(\"noteId\")));",
+                  "  pm.expect(body.text).to.eql(\"Buy coffee\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notes", "{{noteId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all my notes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"List contains the created note\", () => {",
+                  "  const ids = pm.response.json().map((item) => String(item.id));",
+                  "  pm.expect(ids).to.include(String(pm.collectionVariables.get(\"noteId\")));",
+                  "});",
+                  "",
+                  "pm.test(\"Every note is mine\", () => {",
+                  "  pm.response.json().forEach((item) => pm.expect(item.owner).to.eql(\"Roma\"));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change note (PUT), owner in the body is ignored",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Text is changed, owner is not\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.text).to.eql(\"Buy tea\");",
+                  "  pm.expect(body.owner).to.eql(\"Roma\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Buy tea\",\n  \"owner\": \"Angie\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notes", "{{noteId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Without login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// These tests run after every request in this folder",
+                  "pm.test(\"Status is 401\", () => {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Error message is correct\", () => {",
+                  "  pm.expect(pm.response.json()).to.eql({ error: \"Please log in to see this page\" });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "item": [
+            {
+              "name": "GET all without login",
+              "request": {
+                "auth": { "type": "noauth" },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST without login",
+              "request": {
+                "auth": { "type": "noauth" },
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"Hacked\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET one without login",
+              "request": {
+                "auth": { "type": "noauth" },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT without login",
+              "request": {
+                "auth": { "type": "noauth" },
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"Hacked\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE without login",
+              "request": {
+                "auth": { "type": "noauth" },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Wrong password",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    { "key": "username", "value": "{{username}}", "type": "string" },
+                    { "key": "password", "value": "wrong-password", "type": "string" }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Another user",
+          "auth": {
+            "type": "basic",
+            "basic": [
+              { "key": "username", "value": "{{otherUsername}}", "type": "string" },
+              { "key": "password", "value": "{{otherPassword}}", "type": "string" }
+            ]
+          },
+          "item": [
+            {
+              "name": "My note is not in their list",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"List doesn't contain my note\", () => {",
+                      "  const ids = pm.response.json().map((item) => String(item.id));",
+                      "  pm.expect(ids).to.not.include(String(pm.collectionVariables.get(\"noteId\")));",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "They can't read my note",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Note not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "They can't change my note",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Note not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"Hacked\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "They can't delete my note",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Note not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Errors",
+          "item": [
+            {
+              "name": "POST broken JSON",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"text must be a non-empty string\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"text\": \"Buy coffee\", ",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST without text",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"text must be a non-empty string\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT empty text",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 400\", () => {",
+                      "  pm.response.to.have.status(400);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"text must be a non-empty string\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"text\": \"   \"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET unknown id",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Note not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/999999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "999999"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Delete",
+          "item": [
+            {
+              "name": "Delete note",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 200\", () => {",
+                      "  pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "// \"Buy tea\" also proves that nobody changed the note in the requests above",
+                      "pm.test(\"Deleted note is returned\", () => {",
+                      "  const body = pm.response.json();",
+                      "  pm.expect(body.status).to.eql(\"deleted\");",
+                      "  pm.expect(String(body.note.id)).to.eql(String(pm.collectionVariables.get(\"noteId\")));",
+                      "  pm.expect(body.note.text).to.eql(\"Buy tea\");",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Deleted note is gone",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status is 404\", () => {",
+                      "  pm.response.to.have.status(404);",
+                      "});",
+                      "",
+                      "pm.test(\"Error message is correct\", () => {",
+                      "  pm.expect(pm.response.json()).to.eql({ error: \"Note not found\" });",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/notes/{{noteId}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "notes", "{{noteId}}"]
                 }
               },
               "response": []

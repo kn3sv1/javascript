@@ -1,4 +1,5 @@
 import { getHome } from "./controllers/home.js";
+import { getAdmin } from "./controllers/admin.js";
 import { getUser, getUsers } from "./controllers/users.js";
 import { getProducts } from "./controllers/products.js";
 import { getAngieInfo } from "./controllers/angie.js";
@@ -9,7 +10,7 @@ import {
   getLastCoffeeApi,
 } from "./controllers/coffee.js";
 import { getGreekFood, getFoodDetail, getMainDishesApi } from "./controllers/greekFood.js";
-import { getLogin, postLogin, getLogout } from "./controllers/auth.js";
+import { getLogin, postLogin, getLogout, loginApi, logoutApi } from "./controllers/auth.js";
 import { getMediaForm, postMediaForm, getFilesFromUploads } from "./controllers/media.js";
 import { getCalculatorPage, calculate } from "./controllers/calculator.js";
 import {
@@ -21,6 +22,14 @@ import {
   updateGreeting,
   deleteGreeting,
 } from "./controllers/hello.js";
+import {
+  getNotesPage,
+  getNotes,
+  getNote,
+  createNote,
+  updateNote,
+  deleteNote,
+} from "./controllers/notes.js";
 import { getSwaggerUi, getSwaggerJson, getSwaggerAsset } from "./controllers/swagger.js";
 
 export const routes = [
@@ -28,6 +37,12 @@ export const routes = [
     method: "GET",
     path: "/",
     handler: getHome,
+  },
+  {
+    method: "GET",
+    path: "/admin",
+    handler: getAdmin,
+    protected: true, // only for logged-in users, checked in router.js
   },
   {
     method: "GET",
@@ -158,6 +173,52 @@ export const routes = [
     method: "DELETE",
     path: "/api/hello/:id",
     handler: deleteGreeting,
+  },
+  {
+    method: "POST",
+    path: "/api/login",
+    handler: loginApi,
+  },
+  {
+    method: "POST",
+    path: "/api/logout",
+    handler: logoutApi,
+  },
+  {
+    method: "GET",
+    path: "/notes",
+    handler: getNotesPage,
+    protected: true,
+  },
+  {
+    method: "GET",
+    path: "/api/notes",
+    handler: getNotes,
+    protected: true,
+  },
+  {
+    method: "POST",
+    path: "/api/notes",
+    handler: createNote,
+    protected: true,
+  },
+  {
+    method: "GET",
+    path: "/api/notes/:id",
+    handler: getNote,
+    protected: true,
+  },
+  {
+    method: "PUT",
+    path: "/api/notes/:id",
+    handler: updateNote,
+    protected: true,
+  },
+  {
+    method: "DELETE",
+    path: "/api/notes/:id",
+    handler: deleteNote,
+    protected: true,
   },
   {
     method: "GET",

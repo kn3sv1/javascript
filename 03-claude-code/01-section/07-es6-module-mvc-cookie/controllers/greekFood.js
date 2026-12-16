@@ -57,6 +57,82 @@ export async function getFoodDetail(req, res) {
   res.end(foodDetailView(food, req.user));
 }
 
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     GreekFood:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           example: 1
+ *         name:
+ *           type: string
+ *           example: Moussaka
+ *         greek_name:
+ *           type: string
+ *           example: Μουσακάς
+ *         is_vegetarian:
+ *           type: boolean
+ *         weight_g:
+ *           type: number
+ *           example: 400
+ *         slug:
+ *           type: string
+ *           example: moussaka
+ *         photo:
+ *           type: string
+ *           example: /images/greek_food/moussaka.jpg
+ *         description:
+ *           type: string
+ *         category:
+ *           type: string
+ *           example: main
+ *         price:
+ *           type: number
+ *           example: 13.5
+ *         discount_percent:
+ *           type: number
+ *           example: 10
+ *         is_popular:
+ *           type: boolean
+ *         is_available:
+ *           type: boolean
+ *         calories:
+ *           type: number
+ *           example: 650
+ *         rating:
+ *           type: number
+ *           example: 4.8
+ *         tags:
+ *           type: array
+ *           items:
+ *             type: string
+ *         photo_credit:
+ *           type: object
+ *           properties:
+ *             author:
+ *               type: string
+ *             license:
+ *               type: string
+ *             source:
+ *               type: string
+ *
+ * /api/main-dishes:
+ *   get:
+ *     tags: [Greek food]
+ *     summary: Get all dishes of the "main" category
+ *     responses:
+ *       200:
+ *         description: List of main dishes (can be empty)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/GreekFood'
+ */
 export async function getMainDishesApi(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
 

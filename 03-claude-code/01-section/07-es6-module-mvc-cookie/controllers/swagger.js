@@ -16,6 +16,13 @@ const swaggerOptions = {
       title: "My App API",
       version: "1.0.0",
     },
+    // Groups on the page. The other groups are described in their controllers
+    tags: [
+      { name: "Calculator", description: "Basic math with two numbers" },
+      { name: "Coffee", description: "Coffee data as JSON" },
+      { name: "Greek food", description: "Greek food data as JSON" },
+      { name: "Media", description: "Uploaded files" },
+    ],
     // Shapes that any controller can use in its annotation
     components: {
       schemas: {

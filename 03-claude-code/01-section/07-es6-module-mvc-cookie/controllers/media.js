@@ -12,6 +12,46 @@ export function getMediaForm(req, res) {
   res.end(mediaView({ user: req.user }));
 }
 
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     MediaFile:
+ *       type: object
+ *       properties:
+ *         file_name:
+ *           type: string
+ *           example: cars-1.jpg
+ *         url:
+ *           type: string
+ *           example: /uploads/cars-1.jpg
+ *
+ * /api/media-list:
+ *   get:
+ *     tags: [Media]
+ *     summary: Get uploaded files
+ *     parameters:
+ *       - name: name
+ *         in: query
+ *         description: Only files whose name starts with this text (upper/lower case doesn't matter)
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: List of files (can be empty)
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/MediaFile'
+ *       500:
+ *         description: Could not read the uploads folder
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
 export async function getFilesFromUploads(req, res) {
   try {
     // Read ?name=... from the URL, e.g. /api/media?name=gr
@@ -45,6 +85,45 @@ export async function getFilesFromUploads(req, res) {
   }
 }
 
+/**
+ * @openapi
+ * /api/media:
+ *   post:
+ *     tags: [Media]
+ *     summary: Upload a file
+ *     description: A file with the same name is replaced
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:   # the only format that can send files
+ *           schema:
+ *             type: object
+ *             required: [file]
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 description: New name without extension. Empty = keep the original name
+ *               file:
+ *                 type: string
+ *                 format: binary   # becomes a "Choose file" button
+ *     responses:
+ *       200:
+ *         description: Uploaded
+ *         content:
+ *           application/json:
+ *             schema:
+ *               allOf:
+ *                 - $ref: '#/components/schemas/MediaFile'
+ *                 - type: object
+ *                   properties:
+ *                     message:
+ *                       type: string
+ *                       example: Upload successful
+ *       400:
+ *         description: The text "No file uploaded"
+ *       500:
+ *         description: The text "Upload failed"
+ */
 export function postMediaForm(req, res) {
   const fields = {};
   let fileInfo = null;

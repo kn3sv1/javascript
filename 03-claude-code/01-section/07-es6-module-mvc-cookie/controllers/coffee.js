@@ -90,6 +90,87 @@ export async function getCoffeeDetail(req, res) {
 
 // GET /api/last-coffee - returns the last viewed coffee as JSON
 // http://localhost:3000/api/last-coffee
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     Coffee:
+ *       type: object
+ *       properties:
+ *         id:
+ *           type: integer
+ *           example: 1
+ *         name:
+ *           type: string
+ *           example: Espresso
+ *         size_ml:
+ *           type: number
+ *           example: 30
+ *         caffeine_mg:
+ *           type: number
+ *           example: 63
+ *         slug:
+ *           type: string
+ *           example: espresso
+ *         photo:
+ *           type: string
+ *           example: /images/coffee/espresso.jpg
+ *         description:
+ *           type: string
+ *         category:
+ *           type: string
+ *           example: espresso
+ *         price:
+ *           type: number
+ *           example: 2.5
+ *         discount_percent:
+ *           type: number
+ *           example: 0
+ *         is_popular:
+ *           type: boolean
+ *         is_available:
+ *           type: boolean
+ *         calories:
+ *           type: number
+ *           example: 3
+ *         rating:
+ *           type: number
+ *           example: 4.7
+ *         tags:
+ *           type: array
+ *           items:
+ *             type: string
+ *         photo_credit:
+ *           type: object
+ *           properties:
+ *             author:
+ *               type: string
+ *             license:
+ *               type: string
+ *             source:
+ *               type: string
+ *
+ * /api/last-coffee:
+ *   get:
+ *     tags: [Coffee]
+ *     summary: Get the last coffee you looked at
+ *     description: |
+ *       The id comes from the `last_coffee` cookie, which the browser sends by itself.
+ *       To get 200, first open any coffee page, for example GET /coffee/{id}
+ *     responses:
+ *       200:
+ *         description: The last viewed coffee
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Coffee'
+ *       404:
+ *         description: No coffee viewed yet, or it doesn't exist
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ */
 export async function getLastCoffeeApi(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
 
