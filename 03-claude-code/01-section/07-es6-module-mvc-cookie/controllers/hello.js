@@ -1,4 +1,12 @@
 import { readJson, sendJson } from "../utils/json.js";
+import { helloView } from "../views/hello.js";
+
+// GET /hello - the page (its script calls the API below)
+export function getHelloPage(req, res) {
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.end(helloView(req.user));
+}
 
 // What we say in each language
 const HELLO_WORDS = { en: "Hello", es: "Hola", uk: "Привіт" };

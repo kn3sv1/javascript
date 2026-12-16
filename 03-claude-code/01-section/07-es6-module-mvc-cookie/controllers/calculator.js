@@ -1,4 +1,12 @@
 import { sendJson } from "../utils/json.js";
+import { calculatorView } from "../views/calculator.js";
+
+// GET /calculator - the page (its script calls the API below)
+export function getCalculatorPage(req, res) {
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.end(calculatorView(req.user));
+}
 
 // Every operation is a small function: name in the URL -> what to calculate
 const operations = {
@@ -82,6 +90,8 @@ function parseNumber(text) {
 export function calculate(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const operation = url.pathname.split("/")[3];
+  // this is how I debug code and see what happens on server.
+  console.log("SERVER CALCULATE FUNCTION:", operations, operation, Object.hasOwn(operations, operation));
 
   // hasOwn: only our own keys, not built-in ones like "toString"
   if (!Object.hasOwn(operations, operation)) {

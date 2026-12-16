@@ -11,8 +11,9 @@ import {
 import { getGreekFood, getFoodDetail, getMainDishesApi } from "./controllers/greekFood.js";
 import { getLogin, postLogin, getLogout } from "./controllers/auth.js";
 import { getMediaForm, postMediaForm, getFilesFromUploads } from "./controllers/media.js";
-import { calculate } from "./controllers/calculator.js";
+import { getCalculatorPage, calculate } from "./controllers/calculator.js";
 import {
+  getHelloPage,
   getGreetings,
   getGreeting,
   createGreeting,
@@ -115,8 +116,18 @@ export const routes = [
   },
   {
     method: "GET",
+    path: "/calculator",
+    handler: getCalculatorPage,
+  },
+  {
+    method: "GET",
     path: "/api/calculator/:operation",
     handler: calculate,
+  },
+  {
+    method: "GET",
+    path: "/hello",
+    handler: getHelloPage,
   },
   {
     method: "GET",
